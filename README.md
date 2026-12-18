@@ -43,7 +43,7 @@ flowchart LR
 
 Elastic Beanstalk serves the Django API and compiled React assets. API Gateway provides the public HTTPS endpoint. Cognito authenticates users; private RDS PostgreSQL stores durable journey data. EventBridge Scheduler invokes the risk Lambda, which uses DynamoDB for live state and quota controls. RailCore credentials are held in Secrets Manager and are used only server-side. SNS email alerts require explicit opt-in and confirmation.
 
-The `infra/` CDK project is an early, separate prototype and is not the live production stack. It creates a different API design and does not configure Cognito authorization; read [infra/README.md](infra/README.md) before using it. Production release guidance is in [the AWS runbook](docs/aws-production-setup.md).
+The `infra/` CDK project is an early, separate prototype and is not the live production stack. It creates a different API design and does not configure Cognito authorization; read [infra/README.md](infra/README.md) before using it. 
 
 ## Run locally
 
@@ -86,15 +86,10 @@ Local permissions and the delay simulator are for development only. They must no
 ## Documentation
 
 - [Architecture](docs/architecture.md)
-- [AWS production and recovery runbook](docs/aws-production-setup.md)
-- [Live train provider and request limits](docs/live-train-provider.md)
-- [Risk-engine behavior](docs/risk-engine.md)
-- [UI and train data entry](docs/ui-and-data-entry.md)
-- [Demo walkthrough](docs/demo-script.md)
-- [Design system](DESIGN.md)
-- [Product brief](PRODUCT.md)
-- [Decision log](decision.md)
+- [How AWS services are used](docs/aws-services.md)
 
+
+- [Risk-engine behavior](docs/risk-engine.md)
 ## Security
 
 Do not commit `.env` files, AWS credentials, RailCore keys, database passwords, private keys, Cognito tokens, or customer data. Store production secrets in AWS Secrets Manager or the approved secure service configuration. Public journey links are read-only but should still be shared only with intended recipients.
