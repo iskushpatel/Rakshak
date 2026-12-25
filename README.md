@@ -6,7 +6,7 @@ Rakshak helps travelers in India plan and monitor a connection between two train
 
 - **App (HTTPS):** [Rakshak](https://lf5giggohl.execute-api.ap-south-1.amazonaws.com)
 - **AWS region:** `ap-south-1`
-- **Current release:** Elastic Beanstalk `v35-mobile-width`
+- **Current release:** Elastic Beanstalk `v36-risk-poll-loop-fix`
 - **Health check:** [`/api/health/`](https://lf5giggohl.execute-api.ap-south-1.amazonaws.com/api/health/)
 
 Sign in or create an account with Cognito. Journey records and management APIs require authentication and are scoped to the signed-in account. The public health endpoint does not expose journey data.
@@ -87,8 +87,6 @@ Local permissions and the delay simulator are for development only. They must no
 
 - [Architecture](docs/architecture.md)
 - [How AWS services are used](docs/aws-services.md)
-
-
 - [Risk-engine behavior](docs/risk-engine.md)
 ## Security
 

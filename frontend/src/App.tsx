@@ -124,7 +124,11 @@ function Workspace() {
       if (!response.ok) throw new Error(body.detail ?? `Risk check failed (HTTP ${response.status}).`)
       const risk: Risk = body
       setRisks(old => ({ ...old, [id]: risk }))
-      if (risk.journey_status) setJourneys(old => old.map(j => j.id === id && j.status !== risk.journey_status ? { ...j, status: risk.journey_status! } : j))
+      if (risk.journey_status) setJourneys(old => {
+        const current = old.find(j => j.id === id)
+        if (!current || current.status === risk.journey_status) return old
+        return old.map(j => j.id === id ? { ...j, status: risk.journey_status! } : j)
+      })
     } catch (e) {
       setRiskErrors(old => ({ ...old, [id]: e instanceof Error ? e.message : 'Could not check connection risk.' }))
     } finally {
